@@ -11,7 +11,10 @@ jobs:
         with: { gradle-version: "8.7" }
       - run: |
           unzip -o MinerBot.zip
-          sed -i 's/private val loop = /private val loop: Runnable = /' MinerBot/app/src/main/java/bot/miner/Bot.kt
+          F=MinerBot/app/src/main/java/bot/miner/Bot.kt
+          sed -i 's/private val loop = /private val loop: Runnable = /' $F
+          sed -i 's/postDelayed(loop,/postDelayed(next(),/g' $F
+          sed -i 's/override fun onInterrupt() {}/override fun onInterrupt() {}\n    private fun next(): Runnable = loop/' $F
           gradle -p MinerBot assembleDebug
       - uses: actions/upload-artifact@v4
         with:
